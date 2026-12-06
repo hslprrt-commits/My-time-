@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>العداد المستمر بالوقت الفعلي</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #1b102e 0%, #08080c 72%);
+      color: #f4f4f8;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 560px;
+      padding: 42px 28px;
+      border-radius: 24px;
+      background: rgba(18, 18, 28, 0.78);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: #c084fc;
+      background: rgba(168, 85, 247, 0.14);
+      border: 1px solid rgba(168, 85, 247, 0.32);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22d3ee;
+      box-shadow: 0 0 10px #22d3ee;
+      animation: pulse 1.6s infinite;
+    }
+
+    .counter {
+      font-size: clamp(2.8rem, 10vw, 4.8rem);
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 0 30px rgba(168, 85, 247, 0.55);
+      font-variant-numeric: tabular-nums;
+      margin: 10px 0 16px;
+      word-break: break-word;
+    }
+
+    .sub {
+      font-size: 0.92rem;
+      color: #9ca3af;
+      margin-bottom: 24px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 12px 8px;
+    }
+
+    .stat-val {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #22d3ee;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge"><span class="dot"></span>متزامن مع الوقت الفعلي</div>
+    <div id="counter" class="counter">0</div>
+    <p class="sub">يستمر في العد حتى عند إغلاق الصفحة أو إطفاء الجهاز</p>
+
+    <div class="stats">
+      <div class="stat-box">
+        <div id="days" class="stat-val">0</div>
+        <div class="stat-label">يوم</div>
+      </div>
+      <div class="stat-box">
+        <div id="hours" class="stat-val">0</div>
+        <div class="stat-label">ساعة</div>
+      </div>
+      <div class="stat-box">
+        <div id="minutes" class="stat-val">0</div>
+        <div class="stat-label">دقيقة</div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const counterEl = document.getElementById("counter");
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+
+    // 1) نقطة البداية الثابتة للموقع (بتوقيت UTC)
+    // أي شخص يفتح الموقع في العالم سيرى نفس الرقم تماماً!
+    const START_TIMESTAMP = new Date("2026-12-06T00:00:00Z").getTime();
+
+    // سرعة الزيادة: 1 يعني يزيد بمقدار 1 كل ثانية (يمكنك جعلها 10 أو 100 مثلاً)
+    const RATE_PER_SECOND = 1;
+
+    function updateCounter() {
+      const now = Date.now();
+      const elapsedSeconds = Math.max(0, Math.floor((now - START_TIMESTAMP) / 1000));
+      const currentValue = elapsedSeconds * RATE_PER_SECOND;
+
+      counterEl.textContent = currentValue.toLocaleString("en-US");
+
+      // حساب الأيام والساعات والدقائق المنقضية
+      const days = Math.floor(elapsedSeconds / 86400);
+      const hours = Math.floor((elapsedSeconds % 86400) / 3600);
+      const minutes = Math.floor((elapsedSeconds % 3600) / 60);
+
+      daysEl.textContent = days.toLocaleString("en-US");
+      hoursEl.textContent = hours;
+      minutesEl.textContent = minutes;
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 250);
+  </script>
+</body>
+</html>
