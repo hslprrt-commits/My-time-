@@ -1,819 +1,211 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#08080c">
-<title>INFINITE TIMER | Ultimate</title>
-
-<style>
-:root {
-  --bg:#08080c;
-  --panel:#13131d;
-  --accent:#a855f7;
-  --accent2:#22d3ee;
-  --text:#f4f4f8;
-  --muted:#9ca3af;
-  --border:rgba(168,85,247,.25);
-}
-
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
-body {
-  min-height:100vh;
-  background:radial-gradient(circle at top,#25113b,var(--bg) 70%);
-  color:var(--text);
-  font-family:system-ui,-apple-system,sans-serif;
-  padding:22px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  transition:background .3s;
-}
-
-body[data-theme="cyan"] {
-  --accent:#06b6d4;
-  --accent2:#67e8f9;
-  --border:rgba(6,182,212,.25);
-  background:radial-gradient(circle at top,#073344,#08080c 70%);
-}
-
-body[data-theme="green"] {
-  --accent:#22c55e;
-  --accent2:#86efac;
-  --border:rgba(34,197,94,.25);
-  background:radial-gradient(circle at top,#10351e,#08080c 70%);
-}
-
-body[data-theme="red"] {
-  --accent:#f43f5e;
-  --accent2:#fda4af;
-  --border:rgba(244,63,94,.25);
-  background:radial-gradient(circle at top,#3b1424,#08080c 70%);
-}
-
-button,input,select {
-  font:inherit;
-}
-
-button {
-  cursor:pointer;
-}
-
-.app {
-  width:100%;
-  max-width:850px;
-}
-
-.header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  margin-bottom:22px;
-}
-
-.logo {
-  font-weight:900;
-  font-size:1.25rem;
-  letter-spacing:1px;
-}
-
-.logo span {
-  color:var(--accent2);
-}
-
-.version {
-  font-size:.7rem;
-  color:var(--muted);
-  border:1px solid var(--border);
-  padding:6px 10px;
-  border-radius:20px;
-}
-
-.card {
-  background:rgba(19,19,29,.88);
-  border:1px solid var(--border);
-  border-radius:25px;
-  padding:clamp(22px,5vw,42px);
-  box-shadow:0 25px 80px rgba(0,0,0,.5);
-  backdrop-filter:blur(18px);
-  text-align:center;
-}
-
-.badge {
-  display:inline-flex;
-  align-items:center;
-  gap:9px;
-  color:var(--accent2);
-  background:rgba(255,255,255,.04);
-  border:1px solid var(--border);
-  padding:8px 16px;
-  border-radius:30px;
-  font-size:.8rem;
-}
-
-.dot {
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  background:var(--accent2);
-  box-shadow:0 0 12px var(--accent2);
-  animation:pulse 1.5s infinite;
-}
-
-.heading {
-  margin-top:28px;
-  color:var(--muted);
-  font-size:.9rem;
-}
-
-.counter {
-  font-size:clamp(2.5rem,9vw,5.5rem);
-  font-weight:900;
-  letter-spacing:-2px;
-  color:white;
-  margin:15px 0;
-  text-shadow:0 0 35px var(--accent);
-  font-variant-numeric:tabular-nums;
-  overflow-wrap:anywhere;
-}
-
-.units {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:10px;
-  margin-top:25px;
-}
-
-.unit {
-  padding:16px 5px;
-  border-radius:15px;
-  background:rgba(255,255,255,.035);
-  border:1px solid rgba(255,255,255,.07);
-}
-
-.unit strong {
-  display:block;
-  color:var(--accent2);
-  font-size:1.5rem;
-  font-variant-numeric:tabular-nums;
-}
-
-.unit small {
-  color:var(--muted);
-  font-size:.75rem;
-}
-
-.controls {
-  margin-top:25px;
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-  text-align:right;
-}
-
-.control {
-  background:rgba(255,255,255,.035);
-  border:1px solid rgba(255,255,255,.08);
-  border-radius:14px;
-  padding:14px;
-}
-
-.control label {
-  display:block;
-  color:var(--muted);
-  font-size:.8rem;
-  margin-bottom:9px;
-}
-
-select,input {
-  width:100%;
-  padding:11px;
-  border-radius:10px;
-  border:1px solid var(--border);
-  background:#101019;
-  color:white;
-  outline:none;
-}
-
-.actions {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-  margin-top:20px;
-}
-
-.btn {
-  padding:13px 8px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  background:rgba(255,255,255,.045);
-  color:white;
-  transition:.2s;
-}
-
-.btn:hover {
-  border-color:var(--accent);
-  background:rgba(168,85,247,.13);
-}
-
-.btn.primary {
-  background:var(--accent);
-  border-color:var(--accent);
-  color:white;
-  font-weight:700;
-}
-
-.status {
-  margin-top:22px;
-  font-size:.78rem;
-  color:var(--muted);
-}
-
-.footer {
-  text-align:center;
-  color:#666;
-  font-size:.75rem;
-  margin-top:18px;
-}
-
-.hidden {
-  display:none!important;
-}
-
-@keyframes pulse {
-  50% { opacity:.4;transform:scale(.8); }
-}
-
-@media(max-width:520px) {
-  .units {grid-template-columns:repeat(2,1fr)}
-  .controls {grid-template-columns:1fr}
-  .actions {grid-template-columns:repeat(2,1fr)}
-}
-
-body.fullscreen .app {
-  max-width:1200px;
-}
-
-body.fullscreen .counter {
-  font-size:clamp(3rem,13vw,8rem);
-}
-
-body.fullscreen .card {
-  padding:clamp(25px,7vw,75px);
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090911">
+  <meta name="description" content="INFINITE TIMER 2.0 - منصة زمنية متكاملة تعمل دون اتصال.">
+  <title>INFINITE TIMER 2.0</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
 </head>
-
 <body data-theme="purple">
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="INFINITE TIMER">
+        <span class="brand-mark">∞</span>
+        <span>INFINITE <b>TIMER</b><small>ULTIMATE 2.0</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="offline-pill" id="connectionState">● متصل</span>
+        <button class="icon-btn" id="installBtn" hidden title="تثبيت التطبيق">↓ تثبيت</button>
+        <button class="icon-btn" id="fullscreenBtn" title="ملء الشاشة">⛶</button>
+      </div>
+    </header>
 
-<div class="app">
+    <section class="hero panel">
+      <div class="hero-head">
+        <div>
+          <div class="eyebrow"><i class="live-dot"></i> TIME NEVER STOPS</div>
+          <h1>كل ثانية لها <span>قيمة.</span></h1>
+          <p class="muted">منصة لإدارة الوقت، العدادات، جلسات التركيز، وتتبع الزمن.</p>
+        </div>
+        <div class="hero-controls">
+          <select id="themeSelect" aria-label="الثيم">
+            <option value="purple">Purple</option>
+            <option value="cyan">Cyber Cyan</option>
+            <option value="green">Matrix Green</option>
+            <option value="red">Neon Red</option>
+          </select>
+          <button class="secondary-btn" id="soundBtn">🔇 الصوت مغلق</button>
+        </div>
+      </div>
+      <div class="main-clock">
+        <div class="clock-caption" id="mainCaption">العداد الرئيسي · منذ 6 ديسمبر 2026 UTC</div>
+        <div class="main-number" id="mainCounter">00:00:00</div>
+        <div class="unit-strip">
+          <div><b id="mainDays">0</b><small>يوم</small></div>
+          <div><b id="mainHours">00</b><small>ساعة</small></div>
+          <div><b id="mainMinutes">00</b><small>دقيقة</small></div>
+          <div><b id="mainSeconds">00</b><small>ثانية</small></div>
+        </div>
+      </div>
+      <div class="main-config">
+        <label>نوع العداد
+          <select id="mainMode"><option value="up">تصاعدي</option><option value="down">تنازلي</option></select>
+        </label>
+        <label>سرعة العد
+          <select id="mainSpeed"><option value="1">1x</option><option value="10">10x</option><option value="100">100x</option><option value="1000">1000x</option></select>
+        </label>
+        <label>تاريخ البداية / الهدف
+          <input type="datetime-local" id="mainDate">
+        </label>
+        <div class="button-row">
+          <button class="primary-btn" id="applyMain">تطبيق</button>
+          <button class="secondary-btn" id="shareBtn">مشاركة</button>
+          <button class="secondary-btn" id="copyBtn">نسخ الرابط</button>
+        </div>
+      </div>
+    </section>
 
-<header class="header">
-  <div class="logo">INFINITE <span>TIMER</span></div>
-  <div class="version">ULTIMATE v1.0</div>
-</header>
+    <nav class="tabs" aria-label="أقسام التطبيق">
+      <button class="tab active" data-tab="dashboard">لوحة التحكم</button>
+      <button class="tab" data-tab="timers">عداداتي</button>
+      <button class="tab" data-tab="stopwatch">ساعة الإيقاف</button>
+      <button class="tab" data-tab="pomodoro">التركيز</button>
+      <button class="tab" data-tab="world">الساعات العالمية</button>
+      <button class="tab" data-tab="capsule">كبسولة زمنية</button>
+      <button class="tab" data-tab="analytics">الإحصائيات</button>
+      <button class="tab" data-tab="settings">الإعدادات</button>
+    </nav>
 
-<main class="card">
+    <main>
+      <section class="view active" id="view-dashboard">
+        <div class="section-title"><div><span class="eyebrow">OVERVIEW</span><h2>لوحة التحكم</h2></div><span class="muted" id="todayLabel"></span></div>
+        <div class="metric-grid">
+          <article class="metric panel"><span>عدادات محفوظة</span><b id="metricTimers">0</b><small>عداداتك المحلية</small></article>
+          <article class="metric panel"><span>جلسات تركيز مكتملة</span><b id="metricFocus">0</b><small>على هذا الجهاز</small></article>
+          <article class="metric panel"><span>جولات ساعة الإيقاف</span><b id="metricLaps">0</b><small>إجمالي الجولات</small></article>
+          <article class="metric panel"><span>وقت التركيز</span><b id="metricFocusTime">0 د</b><small>وقت مسجل محلياً</small></article>
+        </div>
+        <div class="two-col">
+          <article class="panel content-card"><div class="card-heading"><h3>العدادات النشطة</h3><button class="text-btn" data-goto="timers">عرض الكل ←</button></div><div id="dashboardTimers" class="stack empty">لا توجد عدادات إضافية بعد.</div></article>
+          <article class="panel content-card"><div class="card-heading"><h3>اختصارات سريعة</h3></div><div class="quick-grid">
+            <button class="quick" data-goto="timers">＋ عداد جديد</button>
+            <button class="quick" data-goto="stopwatch">◷ ساعة إيقاف</button>
+            <button class="quick" data-goto="pomodoro">◉ جلسة تركيز</button>
+            <button class="quick" data-goto="capsule">✦ كبسولة زمنية</button>
+          </div><p class="hint">تُحفظ بياناتك على هذا الجهاز فقط باستخدام التخزين المحلي.</p></article>
+        </div>
+      </section>
 
-  <div class="badge">
-    <span class="dot"></span>
-    <span id="modeLabel">LIVE COUNTER</span>
+      <section class="view" id="view-timers">
+        <div class="section-title"><div><span class="eyebrow">MULTI TIMER</span><h2>عداداتي</h2></div></div>
+        <form id="timerForm" class="panel form-card">
+          <label>اسم العداد<input id="timerName" maxlength="36" placeholder="مثال: موعد المشروع" required></label>
+          <label>النوع<select id="timerType"><option value="down">تنازلي</option><option value="up">تصاعدي</option></select></label>
+          <label>التاريخ والوقت<input id="timerDate" type="datetime-local" required></label>
+          <button class="primary-btn" type="submit">＋ إنشاء العداد</button>
+        </form>
+        <div id="timerList" class="timer-grid empty">لا توجد عدادات. أنشئ أول عداد لك.</div>
+      </section>
+
+      <section class="view" id="view-stopwatch">
+        <div class="section-title"><div><span class="eyebrow">STOPWATCH</span><h2>ساعة الإيقاف</h2></div></div>
+        <article class="panel content-card center">
+          <div class="eyebrow">ELAPSED TIME</div>
+          <div class="stopwatch-number" id="stopwatchDisplay">00:00.00</div>
+          <div class="button-row centered">
+            <button class="primary-btn" id="swStart">بدء</button>
+            <button class="secondary-btn" id="swLap">جولة</button>
+            <button class="secondary-btn" id="swReset">إعادة ضبط</button>
+          </div>
+          <div class="card-heading lap-heading"><h3>الجولات</h3><span class="muted" id="lapCount">0</span></div>
+          <div id="lapList" class="lap-list empty">لا توجد جولات مسجلة.</div>
+        </article>
+      </section>
+
+      <section class="view" id="view-pomodoro">
+        <div class="section-title"><div><span class="eyebrow">FOCUS MODE</span><h2>جلسات التركيز</h2></div></div>
+        <article class="panel content-card center">
+          <div class="eyebrow" id="pomoPhase">وقت التركيز</div>
+          <div class="pomo-ring"><div><strong id="pomoDisplay">25:00</strong><small id="pomoSub">جلسة 1</small></div></div>
+          <div class="button-row centered">
+            <button class="primary-btn" id="pomoStart">ابدأ</button>
+            <button class="secondary-btn" id="pomoReset">إعادة</button>
+            <button class="secondary-btn" id="pomoSkip">تخطي</button>
+          </div>
+          <div class="form-card compact-form">
+            <label>التركيز (دقيقة)<input id="focusMinutes" type="number" min="1" max="180" value="25"></label>
+            <label>الاستراحة (دقيقة)<input id="breakMinutes" type="number" min="1" max="60" value="5"></label>
+            <button class="secondary-btn" id="savePomo">حفظ المدة</button>
+          </div>
+          <p class="hint">يستمر احتساب الوقت اعتماداً على الطابع الزمني حتى عند إخفاء الصفحة. قد تتأخر تنبيهات المتصفح حسب إعدادات الجهاز.</p>
+        </article>
+      </section>
+
+      <section class="view" id="view-world">
+        <div class="section-title"><div><span class="eyebrow">WORLD CLOCK</span><h2>الساعات العالمية</h2></div></div>
+        <div class="panel form-card">
+          <label>اختر مدينة / منطقة زمنية
+            <select id="zoneSelect">
+              <option value="Asia/Baghdad">بغداد</option><option value="Asia/Riyadh">الرياض</option>
+              <option value="Asia/Dubai">دبي</option><option value="Europe/London">لندن</option>
+              <option value="Europe/Paris">باريس</option><option value="America/New_York">نيويورك</option>
+              <option value="America/Los_Angeles">لوس أنجلوس</option><option value="Asia/Tokyo">طوكيو</option>
+              <option value="Asia/Seoul">سيول</option><option value="Australia/Sydney">سيدني</option>
+              <option value="UTC">UTC</option>
+            </select>
+          </label>
+          <button class="primary-btn" id="addZone">＋ إضافة ساعة</button>
+        </div>
+        <div id="worldList" class="timer-grid"></div>
+      </section>
+
+      <section class="view" id="view-capsule">
+        <div class="section-title"><div><span class="eyebrow">TIME CAPSULE</span><h2>كبسولة زمنية</h2></div></div>
+        <form id="capsuleForm" class="panel form-card">
+          <label>عنوان الرسالة<input id="capsuleTitle" maxlength="60" placeholder="رسالة إلى المستقبل" required></label>
+          <label>رسالتك<textarea id="capsuleMessage" maxlength="1500" rows="4" placeholder="اكتب رسالة لنفسك أو هدفاً تريد تذكره..." required></textarea></label>
+          <label>تاريخ فتح الكبسولة<input id="capsuleDate" type="datetime-local" required></label>
+          <button class="primary-btn" type="submit">حفظ الكبسولة</button>
+        </form>
+        <div id="capsuleList" class="stack"></div>
+        <p class="hint">الكبسولات محفوظة محلياً. لا يتم إرسالها إلى أي خادم، ويمكن الوصول إليها من المتصفح نفسه فقط.</p>
+      </section>
+
+      <section class="view" id="view-analytics">
+        <div class="section-title"><div><span class="eyebrow">LOCAL ANALYTICS</span><h2>الإحصائيات</h2></div><button class="secondary-btn" id="exportBtn">تصدير JSON</button></div>
+        <div class="metric-grid">
+          <article class="metric panel"><span>جلسات تركيز</span><b id="analyticsSessions">0</b></article>
+          <article class="metric panel"><span>دقائق التركيز</span><b id="analyticsMinutes">0</b></article>
+          <article class="metric panel"><span>جولات الإيقاف</span><b id="analyticsLaps">0</b></article>
+          <article class="metric panel"><span>كبسولات محفوظة</span><b id="analyticsCapsules">0</b></article>
+        </div>
+        <article class="panel content-card"><div class="card-heading"><h3>نشاط آخر 7 أيام</h3></div><div id="activityChart" class="bar-chart"></div></article>
+        <p class="hint">الإحصائيات تقديرية ومحلية، وليست إحصائيات زوار موقع أو حسابات سحابية.</p>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="section-title"><div><span class="eyebrow">PREFERENCES</span><h2>الإعدادات</h2></div></div>
+        <article class="panel content-card">
+          <div class="settings-row"><div><b>الإشعارات</b><small>تنبيه عند انتهاء المؤقت أو جلسة التركيز</small></div><button class="secondary-btn" id="notifyBtn">تفعيل الإشعارات</button></div>
+          <div class="settings-row"><div><b>الصوت</b><small>نغمة قصيرة عند انتهاء المؤقت</small></div><button class="secondary-btn" id="settingsSound">تبديل الصوت</button></div>
+          <div class="settings-row"><div><b>اختصارات لوحة المفاتيح</b><small>Space: بدء/إيقاف ساعة الإيقاف · F: ملء الشاشة · 1-7: الأقسام</small></div><span class="key">?</span></div>
+          <div class="settings-row"><div><b>البيانات المحلية</b><small>تنزيل نسخة احتياطية أو حذف بيانات التطبيق</small></div><button class="danger-btn" id="clearData">حذف البيانات</button></div>
+          <div class="settings-row"><div><b>حالة التطبيق</b><small>تثبيت PWA والعمل دون اتصال بعد أول تحميل</small></div><span class="status-good" id="pwaState">جاهز</span></div>
+        </article>
+        <article class="panel content-card">
+          <h3>معلومات الاستخدام</h3>
+          <p class="hint">هذا المشروع لا يستخدم قاعدة بيانات أو خادماً. تُحفظ العدادات والكبسولات والإعدادات في Local Storage على جهازك. لا تتم مزامنتها تلقائياً بين الأجهزة.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">INFINITE TIMER 2.0 · BUILT FOR YOUR TIME</footer>
   </div>
-
-  <div class="heading" id="heading">
-    الوقت المستمر منذ البداية
-  </div>
-
-  <div class="counter" id="counter">00:00:00</div>
-
-  <section class="units">
-    <div class="unit">
-      <strong id="days">0</strong>
-      <small>يوم</small>
-    </div>
-    <div class="unit">
-      <strong id="hours">00</strong>
-      <small>ساعة</small>
-    </div>
-    <div class="unit">
-      <strong id="minutes">00</strong>
-      <small>دقيقة</small>
-    </div>
-    <div class="unit">
-      <strong id="seconds">00</strong>
-      <small>ثانية</small>
-    </div>
-  </section>
-
-  <section class="controls">
-
-    <div class="control">
-      <label>وضع العداد</label>
-      <select id="mode">
-        <option value="up">تصاعدي</option>
-        <option value="down">تنازلي</option>
-      </select>
-    </div>
-
-    <div class="control">
-      <label>سرعة العد</label>
-      <select id="speed">
-        <option value="1">1x</option>
-        <option value="10">10x</option>
-        <option value="100">100x</option>
-        <option value="1000">1000x</option>
-      </select>
-    </div>
-
-    <div class="control">
-      <label>الثيم</label>
-      <select id="theme">
-        <option value="purple">Purple</option>
-        <option value="cyan">Cyber Cyan</option>
-        <option value="green">Matrix Green</option>
-        <option value="red">Neon Red</option>
-      </select>
-    </div>
-
-    <div class="control">
-      <label>تاريخ البداية / الهدف (UTC)</label>
-      <input id="targetDate" type="datetime-local">
-    </div>
-
-  </section>
-
-  <section class="actions">
-
-    <button class="btn primary" id="fullscreen">
-      ⛶ ملء الشاشة
-    </button>
-
-    <button class="btn" id="share">
-      ↗ مشاركة
-    </button>
-
-    <button class="btn" id="copy">
-      نسخ الرابط
-    </button>
-
-    <button class="btn" id="sound">
-      🔇 الصوت مغلق
-    </button>
-
-    <button class="btn" id="reset">
-      إعادة الإعدادات
-    </button>
-
-    <button class="btn" id="now">
-      الوقت الحالي
-    </button>
-
-  </section>
-
-  <div class="status" id="status">
-    النظام يعمل بشكل طبيعي ♾️
-  </div>
-
-</main>
-
-<footer class="footer">
-  INFINITE TIMER · TIME NEVER STOPS
-</footer>
-
-</div>
-
-<script>
-"use strict";
-
-// ====================================
-// إعدادات العداد
-// ====================================
-
-const DEFAULT_START = Date.parse(
-  "2026-12-06T00:00:00Z"
-);
-
-const $ = id => document.getElementById(id);
-
-const els = {
-  counter:$("counter"),
-  days:$("days"),
-  hours:$("hours"),
-  minutes:$("minutes"),
-  seconds:$("seconds"),
-  mode:$("mode"),
-  speed:$("speed"),
-  theme:$("theme"),
-  target:$("targetDate"),
-  heading:$("heading"),
-  modeLabel:$("modeLabel"),
-  status:$("status")
-};
-
-let soundEnabled = false;
-let audioContext = null;
-let lastSecond = -1;
-
-// ====================================
-// حفظ الإعدادات
-// ====================================
-
-function saveSettings() {
-  const settings = {
-    mode:els.mode.value,
-    speed:els.speed.value,
-    theme:els.theme.value,
-    target:els.target.value,
-    sound:soundEnabled
-  };
-
-  try {
-    localStorage.setItem(
-      "infinite_timer_settings",
-      JSON.stringify(settings)
-    );
-  } catch (e) {
-    console.warn("Settings could not be saved",e);
-  }
-}
-
-function loadSettings() {
-  try {
-    const raw = localStorage.getItem(
-      "infinite_timer_settings"
-    );
-
-    if (!raw) return;
-
-    const s = JSON.parse(raw);
-
-    if (["up","down"].includes(s.mode))
-      els.mode.value = s.mode;
-
-    if (["1","10","100","1000"].includes(s.speed))
-      els.speed.value = s.speed;
-
-    if (["purple","cyan","green","red"].includes(s.theme))
-      els.theme.value = s.theme;
-
-    if (typeof s.target === "string")
-      els.target.value = s.target;
-
-    soundEnabled = s.sound === true;
-
-  } catch (e) {
-    console.warn("Settings load failed",e);
-  }
-}
-
-// ====================================
-// الثيم
-// ====================================
-
-function updateTheme() {
-  document.body.dataset.theme = els.theme.value;
-  saveSettings();
-}
-
-// ====================================
-// التاريخ
-// ====================================
-
-function getStartTime() {
-  if (!els.target.value) return DEFAULT_START;
-
-  const time = new Date(els.target.value).getTime();
-
-  return Number.isFinite(time) ? time : DEFAULT_START;
-}
-
-// ====================================
-// الصوت
-// ====================================
-
-function playSound() {
-  if (!soundEnabled) return;
-
-  try {
-    audioContext ||= new (
-      window.AudioContext ||
-      window.webkitAudioContext
-    )();
-
-    if (audioContext.state === "suspended")
-      audioContext.resume();
-
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-
-    oscillator.type = "sine";
-    oscillator.frequency.value = 650;
-
-    gain.gain.setValueAtTime(
-      0.04,
-      audioContext.currentTime
-    );
-
-    gain.gain.exponentialRampToValueAtTime(
-      0.001,
-      audioContext.currentTime + 0.08
-    );
-
-    oscillator.connect(gain);
-    gain.connect(audioContext.destination);
-
-    oscillator.start();
-    oscillator.stop(audioContext.currentTime + 0.08);
-
-  } catch (e) {
-    console.warn("Audio unavailable",e);
-  }
-}
-
-// ====================================
-// تنسيق الأرقام
-// ====================================
-
-function pad(n) {
-  return String(n).padStart(2,"0");
-}
-
-function formatTime(totalSeconds) {
-  const days = Math.floor(totalSeconds / 86400);
-
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-
-  const seconds = totalSeconds % 60;
-
-  return {days,hours,minutes,seconds};
-}
-
-// ====================================
-// تحديث العداد
-// ====================================
-
-function updateTimer() {
-
-  const now = Date.now();
-
-  const start = getStartTime();
-
-  const elapsed = Math.max(0,(now-start)/1000);
-
-  const speed = Number(els.speed.value);
-
-  let total;
-
-  if (els.mode.value === "up") {
-    total = Math.floor(elapsed * speed);
-    els.heading.textContent = "الوقت المستمر منذ البداية";
-    els.modeLabel.textContent = "LIVE COUNTER";
-  } else {
-    total = Math.max(0,Math.ceil((start-now)/1000));
-    els.heading.textContent = "الوقت المتبقي حتى الموعد";
-    els.modeLabel.textContent = "COUNTDOWN";
-
-    if (now >= start) {
-      els.status.textContent = "انتهى العد التنازلي";
-    } else {
-      els.status.textContent = "العد التنازلي مستمر";
-    }
-  }
-
-  const t = formatTime(total);
-
-  const currentSecond = Math.floor(total);
-
-  if (
-    els.mode.value === "up" &&
-    currentSecond !== lastSecond
-  ) {
-    playSound();
-    lastSecond = currentSecond;
-  }
-
-  els.days.textContent = t.days.toLocaleString("en-US");
-  els.hours.textContent = pad(t.hours);
-  els.minutes.textContent = pad(t.minutes);
-  els.seconds.textContent = pad(t.seconds);
-
-  els.counter.textContent =
-    total.toLocaleString("en-US");
-
-  if (els.mode.value === "up") {
-    els.status.textContent =
-      "النظام يعمل بشكل طبيعي ♾️";
-  }
-}
-
-// ====================================
-// أحداث الإعدادات
-// ====================================
-
-els.mode.addEventListener("change",() => {
-  lastSecond = -1;
-  updateTimer();
-  saveSettings();
-});
-
-els.speed.addEventListener("change",() => {
-  updateTimer();
-  saveSettings();
-});
-
-els.theme.addEventListener("change",updateTheme);
-
-els.target.addEventListener("change",() => {
-  lastSecond = -1;
-  updateTimer();
-  saveSettings();
-});
-
-// ====================================
-// ملء الشاشة
-// ====================================
-
-$("fullscreen").addEventListener("click",async() => {
-  try {
-    if (!document.fullscreenElement) {
-      await document.documentElement.requestFullscreen();
-    } else {
-      await document.exitFullscreen();
-    }
-  } catch (e) {
-    els.status.textContent =
-      "تعذر تفعيل ملء الشاشة";
-  }
-});
-
-document.addEventListener("fullscreenchange",() => {
-  document.body.classList.toggle(
-    "fullscreen",
-    !!document.fullscreenElement
-  );
-});
-
-// ====================================
-// مشاركة الرابط
-// ====================================
-
-function getShareURL() {
-  const url = new URL(window.location.href);
-
-  url.searchParams.set("mode",els.mode.value);
-  url.searchParams.set("speed",els.speed.value);
-  url.searchParams.set("theme",els.theme.value);
-
-  if (els.target.value) {
-    url.searchParams.set("target",els.target.value);
-  }
-
-  return url.toString();
-}
-
-$("share").addEventListener("click",async() => {
-  const url = getShareURL();
-
-  try {
-    if (navigator.share) {
-      await navigator.share({
-        title:"INFINITE TIMER",
-        text:"شاهد العداد المستمر",
-        url
-      });
-    } else {
-      await navigator.clipboard.writeText(url);
-      els.status.textContent = "تم نسخ رابط المشاركة";
-    }
-  } catch (e) {
-    if (e.name !== "AbortError") {
-      els.status.textContent = "تعذرت المشاركة";
-    }
-  }
-});
-
-$("copy").addEventListener("click",async() => {
-  try {
-    await navigator.clipboard.writeText(getShareURL());
-    els.status.textContent = "تم نسخ الرابط بنجاح";
-  } catch (e) {
-    els.status.textContent =
-      "تعذر النسخ. تحقق من اتصال آمن HTTPS";
-  }
-});
-
-// ====================================
-// الصوت
-// ====================================
-
-function updateSoundButton() {
-  $("sound").textContent = soundEnabled
-    ? "🔊 الصوت يعمل"
-    : "🔇 الصوت مغلق";
-}
-
-$("sound").addEventListener("click",() => {
-  soundEnabled = !soundEnabled;
-
-  if (soundEnabled) {
-    playSound();
-  }
-
-  updateSoundButton();
-  saveSettings();
-});
-
-// ====================================
-// إعادة الإعدادات
-// ====================================
-
-$("reset").addEventListener("click",() => {
-  els.mode.value = "up";
-  els.speed.value = "1";
-  els.theme.value = "purple";
-  els.target.value = "";
-
-  soundEnabled = false;
-  lastSecond = -1;
-
-  updateTheme();
-  updateSoundButton();
-  updateTimer();
-  saveSettings();
-});
-
-// ====================================
-// الوقت الحالي
-// ====================================
-
-$("now").addEventListener("click",() => {
-  const date = new Date();
-
-  const local = new Date(
-    date.getTime() - date.getTimezoneOffset()*60000
-  );
-
-  els.target.value = local.toISOString().slice(0,16);
-
-  updateTimer();
-  saveSettings();
-});
-
-// ====================================
-// قراءة إعدادات الرابط
-// ====================================
-
-function loadURLSettings() {
-  const params = new URLSearchParams(location.search);
-
-  const mode = params.get("mode");
-  const speed = params.get("speed");
-  const theme = params.get("theme");
-  const target = params.get("target");
-
-  if (["up","down"].includes(mode))
-    els.mode.value = mode;
-
-  if (["1","10","100","1000"].includes(speed))
-    els.speed.value = speed;
-
-  if (["purple","cyan","green","red"].includes(theme))
-    els.theme.value = theme;
-
-  if (target && !Number.isNaN(Date.parse(target)))
-    els.target.value = target;
-}
-
-// ====================================
-// بدء النظام
-// ====================================
-
-loadSettings();
-loadURLSettings();
-
-updateTheme();
-updateSoundButton();
-updateTimer();
-
-setInterval(updateTimer,100);
-
-document.addEventListener("visibilitychange",() => {
-  if (!document.hidden) {
-    updateTimer();
-  }
-});
-
-window.addEventListener("pageshow",updateTimer);
-
-</script>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
 </body>
 </html>
