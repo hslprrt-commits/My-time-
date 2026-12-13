@@ -4,181 +4,816 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>عداد زيارات الموقع</title>
+<meta name="theme-color" content="#08080c">
+<title>INFINITE TIMER | Ultimate</title>
 
 <style>
+:root {
+  --bg:#08080c;
+  --panel:#13131d;
+  --accent:#a855f7;
+  --accent2:#22d3ee;
+  --text:#f4f4f8;
+  --muted:#9ca3af;
+  --border:rgba(168,85,247,.25);
+}
+
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
 body {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(circle at top, #1b102e, #08080c 72%);
-  color: #f4f4f8;
-  font-family: system-ui, sans-serif;
-  padding: 20px;
+  min-height:100vh;
+  background:radial-gradient(circle at top,#25113b,var(--bg) 70%);
+  color:var(--text);
+  font-family:system-ui,-apple-system,sans-serif;
+  padding:22px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transition:background .3s;
+}
+
+body[data-theme="cyan"] {
+  --accent:#06b6d4;
+  --accent2:#67e8f9;
+  --border:rgba(6,182,212,.25);
+  background:radial-gradient(circle at top,#073344,#08080c 70%);
+}
+
+body[data-theme="green"] {
+  --accent:#22c55e;
+  --accent2:#86efac;
+  --border:rgba(34,197,94,.25);
+  background:radial-gradient(circle at top,#10351e,#08080c 70%);
+}
+
+body[data-theme="red"] {
+  --accent:#f43f5e;
+  --accent2:#fda4af;
+  --border:rgba(244,63,94,.25);
+  background:radial-gradient(circle at top,#3b1424,#08080c 70%);
+}
+
+button,input,select {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+.app {
+  width:100%;
+  max-width:850px;
+}
+
+.header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:22px;
+}
+
+.logo {
+  font-weight:900;
+  font-size:1.25rem;
+  letter-spacing:1px;
+}
+
+.logo span {
+  color:var(--accent2);
+}
+
+.version {
+  font-size:.7rem;
+  color:var(--muted);
+  border:1px solid var(--border);
+  padding:6px 10px;
+  border-radius:20px;
 }
 
 .card {
-  width: 100%;
-  max-width: 560px;
-  padding: 42px 28px;
-  border-radius: 24px;
-  background: rgba(18,18,28,.85);
-  border: 1px solid rgba(168,85,247,.3);
-  backdrop-filter: blur(16px);
-  box-shadow: 0 24px 70px rgba(0,0,0,.7);
-  text-align: center;
+  background:rgba(19,19,29,.88);
+  border:1px solid var(--border);
+  border-radius:25px;
+  padding:clamp(22px,5vw,42px);
+  box-shadow:0 25px 80px rgba(0,0,0,.5);
+  backdrop-filter:blur(18px);
+  text-align:center;
 }
 
 .badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: .85rem;
-  color: #c084fc;
-  background: rgba(168,85,247,.14);
-  border: 1px solid rgba(168,85,247,.32);
-  padding: 7px 15px;
-  border-radius: 999px;
-  margin-bottom: 22px;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  color:var(--accent2);
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--border);
+  padding:8px 16px;
+  border-radius:30px;
+  font-size:.8rem;
 }
 
 .dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #22d3ee;
-  box-shadow: 0 0 10px #22d3ee;
-  animation: pulse 1.6s infinite;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--accent2);
+  box-shadow:0 0 12px var(--accent2);
+  animation:pulse 1.5s infinite;
+}
+
+.heading {
+  margin-top:28px;
+  color:var(--muted);
+  font-size:.9rem;
 }
 
 .counter {
-  font-size: clamp(2.8rem,10vw,4.8rem);
-  font-weight: 800;
-  color: white;
-  text-shadow: 0 0 30px rgba(168,85,247,.55);
-  font-variant-numeric: tabular-nums;
-  margin: 10px 0 16px;
-  overflow-wrap: anywhere;
+  font-size:clamp(2.5rem,9vw,5.5rem);
+  font-weight:900;
+  letter-spacing:-2px;
+  color:white;
+  margin:15px 0;
+  text-shadow:0 0 35px var(--accent);
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
 }
 
-.sub {
-  font-size: .92rem;
-  color: #9ca3af;
-  margin-bottom: 24px;
+.units {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-top:25px;
+}
+
+.unit {
+  padding:16px 5px;
+  border-radius:15px;
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.07);
+}
+
+.unit strong {
+  display:block;
+  color:var(--accent2);
+  font-size:1.5rem;
+  font-variant-numeric:tabular-nums;
+}
+
+.unit small {
+  color:var(--muted);
+  font-size:.75rem;
+}
+
+.controls {
+  margin-top:25px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  text-align:right;
+}
+
+.control {
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;
+  padding:14px;
+}
+
+.control label {
+  display:block;
+  color:var(--muted);
+  font-size:.8rem;
+  margin-bottom:9px;
+}
+
+select,input {
+  width:100%;
+  padding:11px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:#101019;
+  color:white;
+  outline:none;
+}
+
+.actions {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:20px;
+}
+
+.btn {
+  padding:13px 8px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:rgba(255,255,255,.045);
+  color:white;
+  transition:.2s;
+}
+
+.btn:hover {
+  border-color:var(--accent);
+  background:rgba(168,85,247,.13);
+}
+
+.btn.primary {
+  background:var(--accent);
+  border-color:var(--accent);
+  color:white;
+  font-weight:700;
 }
 
 .status {
-  font-size: .8rem;
-  color: #9ca3af;
-  margin-top: 20px;
+  margin-top:22px;
+  font-size:.78rem;
+  color:var(--muted);
+}
+
+.footer {
+  text-align:center;
+  color:#666;
+  font-size:.75rem;
+  margin-top:18px;
+}
+
+.hidden {
+  display:none!important;
 }
 
 @keyframes pulse {
-  0%,100% { opacity: 1; transform: scale(1); }
-  50% { opacity: .4; transform: scale(.85); }
+  50% { opacity:.4;transform:scale(.8); }
+}
+
+@media(max-width:520px) {
+  .units {grid-template-columns:repeat(2,1fr)}
+  .controls {grid-template-columns:1fr}
+  .actions {grid-template-columns:repeat(2,1fr)}
+}
+
+body.fullscreen .app {
+  max-width:1200px;
+}
+
+body.fullscreen .counter {
+  font-size:clamp(3rem,13vw,8rem);
+}
+
+body.fullscreen .card {
+  padding:clamp(25px,7vw,75px);
 }
 </style>
 </head>
 
-<body>
+<body data-theme="purple">
+
+<div class="app">
+
+<header class="header">
+  <div class="logo">INFINITE <span>TIMER</span></div>
+  <div class="version">ULTIMATE v1.0</div>
+</header>
 
 <main class="card">
 
   <div class="badge">
     <span class="dot"></span>
-    إحصائيات الموقع المباشرة
+    <span id="modeLabel">LIVE COUNTER</span>
   </div>
 
-  <p class="sub">إجمالي عدد الزيارات</p>
+  <div class="heading" id="heading">
+    الوقت المستمر منذ البداية
+  </div>
 
-  <div id="counter" class="counter">0</div>
+  <div class="counter" id="counter">00:00:00</div>
 
-  <p class="sub">كل دخول للموقع يُحسب زيارة جديدة</p>
+  <section class="units">
+    <div class="unit">
+      <strong id="days">0</strong>
+      <small>يوم</small>
+    </div>
+    <div class="unit">
+      <strong id="hours">00</strong>
+      <small>ساعة</small>
+    </div>
+    <div class="unit">
+      <strong id="minutes">00</strong>
+      <small>دقيقة</small>
+    </div>
+    <div class="unit">
+      <strong id="seconds">00</strong>
+      <small>ثانية</small>
+    </div>
+  </section>
 
-  <div id="status" class="status">
-    جاري الاتصال...
+  <section class="controls">
+
+    <div class="control">
+      <label>وضع العداد</label>
+      <select id="mode">
+        <option value="up">تصاعدي</option>
+        <option value="down">تنازلي</option>
+      </select>
+    </div>
+
+    <div class="control">
+      <label>سرعة العد</label>
+      <select id="speed">
+        <option value="1">1x</option>
+        <option value="10">10x</option>
+        <option value="100">100x</option>
+        <option value="1000">1000x</option>
+      </select>
+    </div>
+
+    <div class="control">
+      <label>الثيم</label>
+      <select id="theme">
+        <option value="purple">Purple</option>
+        <option value="cyan">Cyber Cyan</option>
+        <option value="green">Matrix Green</option>
+        <option value="red">Neon Red</option>
+      </select>
+    </div>
+
+    <div class="control">
+      <label>تاريخ البداية / الهدف (UTC)</label>
+      <input id="targetDate" type="datetime-local">
+    </div>
+
+  </section>
+
+  <section class="actions">
+
+    <button class="btn primary" id="fullscreen">
+      ⛶ ملء الشاشة
+    </button>
+
+    <button class="btn" id="share">
+      ↗ مشاركة
+    </button>
+
+    <button class="btn" id="copy">
+      نسخ الرابط
+    </button>
+
+    <button class="btn" id="sound">
+      🔇 الصوت مغلق
+    </button>
+
+    <button class="btn" id="reset">
+      إعادة الإعدادات
+    </button>
+
+    <button class="btn" id="now">
+      الوقت الحالي
+    </button>
+
+  </section>
+
+  <div class="status" id="status">
+    النظام يعمل بشكل طبيعي ♾️
   </div>
 
 </main>
 
+<footer class="footer">
+  INFINITE TIMER · TIME NEVER STOPS
+</footer>
+
+</div>
+
 <script>
-const SUPABASE_URL = "YOUR_SUPABASE_URL";
-const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+"use strict";
 
-const counterEl = document.getElementById("counter");
-const statusEl = document.getElementById("status");
+// ====================================
+// إعدادات العداد
+// ====================================
 
-async function registerVisit() {
+const DEFAULT_START = Date.parse(
+  "2026-12-06T00:00:00Z"
+);
+
+const $ = id => document.getElementById(id);
+
+const els = {
+  counter:$("counter"),
+  days:$("days"),
+  hours:$("hours"),
+  minutes:$("minutes"),
+  seconds:$("seconds"),
+  mode:$("mode"),
+  speed:$("speed"),
+  theme:$("theme"),
+  target:$("targetDate"),
+  heading:$("heading"),
+  modeLabel:$("modeLabel"),
+  status:$("status")
+};
+
+let soundEnabled = false;
+let audioContext = null;
+let lastSecond = -1;
+
+// ====================================
+// حفظ الإعدادات
+// ====================================
+
+function saveSettings() {
+  const settings = {
+    mode:els.mode.value,
+    speed:els.speed.value,
+    theme:els.theme.value,
+    target:els.target.value,
+    sound:soundEnabled
+  };
+
   try {
-    const response = await fetch(
-      `${SUPABASE_URL}/rest/v1/site_visits`,
-      {
-        method: "POST",
-        headers: {
-          "apikey": SUPABASE_KEY,
-          "Authorization": `Bearer ${SUPABASE_KEY}`,
-          "Content-Type": "application/json",
-          "Prefer": "return=minimal"
-        },
-        body: JSON.stringify({})
-      }
+    localStorage.setItem(
+      "infinite_timer_settings",
+      JSON.stringify(settings)
     );
-
-    if (!response.ok) {
-      throw new Error("Registration failed");
-    }
-
-    statusEl.textContent = "تم تسجيل الزيارة";
-
-    await updateCounter();
-
-  } catch (error) {
-    console.error(error);
-    statusEl.textContent = "تعذر الاتصال بقاعدة البيانات";
+  } catch (e) {
+    console.warn("Settings could not be saved",e);
   }
 }
 
-async function updateCounter() {
+function loadSettings() {
   try {
-    const response = await fetch(
-      `${SUPABASE_URL}/rest/v1/rpc/get_total_visits`,
-      {
-        method: "POST",
-        headers: {
-          "apikey": SUPABASE_KEY,
-          "Authorization": `Bearer ${SUPABASE_KEY}`,
-          "Content-Type": "application/json"
-        },
-        body: "{}"
-      }
+    const raw = localStorage.getItem(
+      "infinite_timer_settings"
     );
 
-    if (!response.ok) {
-      throw new Error("Counter update failed");
-    }
+    if (!raw) return;
 
-    const total = await response.json();
+    const s = JSON.parse(raw);
 
-    counterEl.textContent =
-      Number(total).toLocaleString("en-US");
+    if (["up","down"].includes(s.mode))
+      els.mode.value = s.mode;
 
-  } catch (error) {
-    console.error(error);
-    statusEl.textContent = "فشل تحديث العداد";
+    if (["1","10","100","1000"].includes(s.speed))
+      els.speed.value = s.speed;
+
+    if (["purple","cyan","green","red"].includes(s.theme))
+      els.theme.value = s.theme;
+
+    if (typeof s.target === "string")
+      els.target.value = s.target;
+
+    soundEnabled = s.sound === true;
+
+  } catch (e) {
+    console.warn("Settings load failed",e);
   }
 }
 
-registerVisit();
+// ====================================
+// الثيم
+// ====================================
 
-setInterval(updateCounter, 10000);
+function updateTheme() {
+  document.body.dataset.theme = els.theme.value;
+  saveSettings();
+}
+
+// ====================================
+// التاريخ
+// ====================================
+
+function getStartTime() {
+  if (!els.target.value) return DEFAULT_START;
+
+  const time = new Date(els.target.value).getTime();
+
+  return Number.isFinite(time) ? time : DEFAULT_START;
+}
+
+// ====================================
+// الصوت
+// ====================================
+
+function playSound() {
+  if (!soundEnabled) return;
+
+  try {
+    audioContext ||= new (
+      window.AudioContext ||
+      window.webkitAudioContext
+    )();
+
+    if (audioContext.state === "suspended")
+      audioContext.resume();
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = 650;
+
+    gain.gain.setValueAtTime(
+      0.04,
+      audioContext.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      0.001,
+      audioContext.currentTime + 0.08
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + 0.08);
+
+  } catch (e) {
+    console.warn("Audio unavailable",e);
+  }
+}
+
+// ====================================
+// تنسيق الأرقام
+// ====================================
+
+function pad(n) {
+  return String(n).padStart(2,"0");
+}
+
+function formatTime(totalSeconds) {
+  const days = Math.floor(totalSeconds / 86400);
+
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+
+  const seconds = totalSeconds % 60;
+
+  return {days,hours,minutes,seconds};
+}
+
+// ====================================
+// تحديث العداد
+// ====================================
+
+function updateTimer() {
+
+  const now = Date.now();
+
+  const start = getStartTime();
+
+  const elapsed = Math.max(0,(now-start)/1000);
+
+  const speed = Number(els.speed.value);
+
+  let total;
+
+  if (els.mode.value === "up") {
+    total = Math.floor(elapsed * speed);
+    els.heading.textContent = "الوقت المستمر منذ البداية";
+    els.modeLabel.textContent = "LIVE COUNTER";
+  } else {
+    total = Math.max(0,Math.ceil((start-now)/1000));
+    els.heading.textContent = "الوقت المتبقي حتى الموعد";
+    els.modeLabel.textContent = "COUNTDOWN";
+
+    if (now >= start) {
+      els.status.textContent = "انتهى العد التنازلي";
+    } else {
+      els.status.textContent = "العد التنازلي مستمر";
+    }
+  }
+
+  const t = formatTime(total);
+
+  const currentSecond = Math.floor(total);
+
+  if (
+    els.mode.value === "up" &&
+    currentSecond !== lastSecond
+  ) {
+    playSound();
+    lastSecond = currentSecond;
+  }
+
+  els.days.textContent = t.days.toLocaleString("en-US");
+  els.hours.textContent = pad(t.hours);
+  els.minutes.textContent = pad(t.minutes);
+  els.seconds.textContent = pad(t.seconds);
+
+  els.counter.textContent =
+    total.toLocaleString("en-US");
+
+  if (els.mode.value === "up") {
+    els.status.textContent =
+      "النظام يعمل بشكل طبيعي ♾️";
+  }
+}
+
+// ====================================
+// أحداث الإعدادات
+// ====================================
+
+els.mode.addEventListener("change",() => {
+  lastSecond = -1;
+  updateTimer();
+  saveSettings();
+});
+
+els.speed.addEventListener("change",() => {
+  updateTimer();
+  saveSettings();
+});
+
+els.theme.addEventListener("change",updateTheme);
+
+els.target.addEventListener("change",() => {
+  lastSecond = -1;
+  updateTimer();
+  saveSettings();
+});
+
+// ====================================
+// ملء الشاشة
+// ====================================
+
+$("fullscreen").addEventListener("click",async() => {
+  try {
+    if (!document.fullscreenElement) {
+      await document.documentElement.requestFullscreen();
+    } else {
+      await document.exitFullscreen();
+    }
+  } catch (e) {
+    els.status.textContent =
+      "تعذر تفعيل ملء الشاشة";
+  }
+});
+
+document.addEventListener("fullscreenchange",() => {
+  document.body.classList.toggle(
+    "fullscreen",
+    !!document.fullscreenElement
+  );
+});
+
+// ====================================
+// مشاركة الرابط
+// ====================================
+
+function getShareURL() {
+  const url = new URL(window.location.href);
+
+  url.searchParams.set("mode",els.mode.value);
+  url.searchParams.set("speed",els.speed.value);
+  url.searchParams.set("theme",els.theme.value);
+
+  if (els.target.value) {
+    url.searchParams.set("target",els.target.value);
+  }
+
+  return url.toString();
+}
+
+$("share").addEventListener("click",async() => {
+  const url = getShareURL();
+
+  try {
+    if (navigator.share) {
+      await navigator.share({
+        title:"INFINITE TIMER",
+        text:"شاهد العداد المستمر",
+        url
+      });
+    } else {
+      await navigator.clipboard.writeText(url);
+      els.status.textContent = "تم نسخ رابط المشاركة";
+    }
+  } catch (e) {
+    if (e.name !== "AbortError") {
+      els.status.textContent = "تعذرت المشاركة";
+    }
+  }
+});
+
+$("copy").addEventListener("click",async() => {
+  try {
+    await navigator.clipboard.writeText(getShareURL());
+    els.status.textContent = "تم نسخ الرابط بنجاح";
+  } catch (e) {
+    els.status.textContent =
+      "تعذر النسخ. تحقق من اتصال آمن HTTPS";
+  }
+});
+
+// ====================================
+// الصوت
+// ====================================
+
+function updateSoundButton() {
+  $("sound").textContent = soundEnabled
+    ? "🔊 الصوت يعمل"
+    : "🔇 الصوت مغلق";
+}
+
+$("sound").addEventListener("click",() => {
+  soundEnabled = !soundEnabled;
+
+  if (soundEnabled) {
+    playSound();
+  }
+
+  updateSoundButton();
+  saveSettings();
+});
+
+// ====================================
+// إعادة الإعدادات
+// ====================================
+
+$("reset").addEventListener("click",() => {
+  els.mode.value = "up";
+  els.speed.value = "1";
+  els.theme.value = "purple";
+  els.target.value = "";
+
+  soundEnabled = false;
+  lastSecond = -1;
+
+  updateTheme();
+  updateSoundButton();
+  updateTimer();
+  saveSettings();
+});
+
+// ====================================
+// الوقت الحالي
+// ====================================
+
+$("now").addEventListener("click",() => {
+  const date = new Date();
+
+  const local = new Date(
+    date.getTime() - date.getTimezoneOffset()*60000
+  );
+
+  els.target.value = local.toISOString().slice(0,16);
+
+  updateTimer();
+  saveSettings();
+});
+
+// ====================================
+// قراءة إعدادات الرابط
+// ====================================
+
+function loadURLSettings() {
+  const params = new URLSearchParams(location.search);
+
+  const mode = params.get("mode");
+  const speed = params.get("speed");
+  const theme = params.get("theme");
+  const target = params.get("target");
+
+  if (["up","down"].includes(mode))
+    els.mode.value = mode;
+
+  if (["1","10","100","1000"].includes(speed))
+    els.speed.value = speed;
+
+  if (["purple","cyan","green","red"].includes(theme))
+    els.theme.value = theme;
+
+  if (target && !Number.isNaN(Date.parse(target)))
+    els.target.value = target;
+}
+
+// ====================================
+// بدء النظام
+// ====================================
+
+loadSettings();
+loadURLSettings();
+
+updateTheme();
+updateSoundButton();
+updateTimer();
+
+setInterval(updateTimer,100);
+
+document.addEventListener("visibilitychange",() => {
+  if (!document.hidden) {
+    updateTimer();
+  }
+});
+
+window.addEventListener("pageshow",updateTimer);
+
 </script>
-
 </body>
 </html>
